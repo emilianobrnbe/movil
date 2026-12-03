@@ -1,13 +1,11 @@
 from datetime import datetime
 from pydantic import BaseModel, Field
 
-
 class UsuarioBase(BaseModel):
     nom_usr: str = Field(min_length=2, max_length=100)
     mail: str = Field(min_length=5, max_length=150)
     dir_usr: str | None = Field(default=None, max_length=200)
     tip_usu: int = Field(default=2, ge=1, le=2)
-
 
 class UsuarioCrear(UsuarioBase):
     password: str = Field(min_length=8)

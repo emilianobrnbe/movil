@@ -10,7 +10,6 @@ from sqlalchemy.orm import Session
 from sqlalchemy import select, func
 from sqlalchemy.exc import IntegrityError
 from pwdlib import PasswordHash
-
 from database import Base, engine, obtener_sesion
 from models import Usuario, Blog, Comentario, Valoracion
 from schemas import (
@@ -22,10 +21,10 @@ from schemas import (
     ComentarioRespuesta,
     LoginRequest,
     ValoracionCrear,
+
 )
 
 password_hash = PasswordHash.recommended()
-
 UPLOAD_DIR = Path("uploads")
 UPLOAD_DIR.mkdir(exist_ok=True)
 
@@ -49,7 +48,6 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
-
 
 @app.get("/")
 def inicio():

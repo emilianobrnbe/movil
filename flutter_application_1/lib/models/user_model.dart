@@ -12,7 +12,7 @@ class UserModel {
     required this.correo,
     this.password,
     this.direccion,
-    this.tipoUsuario = 2, // 1 = Usuario Estándar
+    this.tipoUsuario = 2, // 1 = Admin 2 = Usuario Estándar
   });
 
   factory UserModel.fromJson(Map<String, dynamic> json) {
